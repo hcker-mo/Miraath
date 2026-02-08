@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #2B1810;
+  --background: #F5EDE4;
+  --accent: #B8543D;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.nav-link {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.nav-link:hover {
+  @apply text-miraath-terracotta;
+}
