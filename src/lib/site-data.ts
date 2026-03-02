@@ -47,16 +47,37 @@ export const COURSES = [
   { id: "tazkiya", title: "Tazkiya", arabic: "التزكية", text: "Mukhtasar Minhāj al-Qāsidin", schedule: "Tuesday, 6:30 PM - 8:00 PM" },
 ] as const;
 
-export const RECORDINGS_PLACEHOLDER = [
-  { id: 1, subject: "Usūl ul-Fiqh", title: "Al-Waraqāt — Session 1", date: "Coming soon", duration: "—" },
-  { id: 2, subject: "Hadith", title: "'Umdatul Ahkām — Session 1", date: "Coming soon", duration: "—" },
-  { id: 3, subject: "Tazkiya", title: "Mukhtasar Minhāj — Session 1", date: "Coming soon", duration: "—" },
+/** Live Zoom sessions — join links for classes that stream on Zoom. Replace joinUrl with your real Zoom meeting link. */
+export const LIVE_ZOOM_SESSIONS = [
+  {
+    id: "hadith",
+    subject: "Hadith",
+    arabic: "الحديث",
+    title: "'Umdatul Ahkām",
+    joinUrl: "https://zoom.us/j/EXAMPLE_MEETING_ID",
+    day: "Monday",
+    time: "5:00 PM — 6:30 PM",
+    /** Set true when class is in progress so "Live now" badge shows. Toggle manually or derive from schedule. */
+    isLiveNow: false,
+  },
+  // Add more Zoom classes here, e.g. if Usūl or Tazkiya move to Zoom
 ] as const;
 
-export const SESSIONS_PLACEHOLDER = [
-  { id: 1, subject: "Usūl ul-Fiqh", date: "—", zoom: false, status: "Upcoming" },
-  { id: 2, subject: "Hadith", date: "—", zoom: true, status: "Upcoming" },
-  { id: 3, subject: "Tazkiya", date: "—", zoom: false, status: "Upcoming" },
+/** Past Zoom sessions — cloud recording links. Add each recording manually after it’s available in Zoom. */
+export const PAST_ZOOM_SESSIONS = [
+  {
+    id: "hadith-1",
+    subject: "Hadith",
+    arabic: "الحديث",
+    title: "'Umdatul Ahkām — Session 1",
+    date: "Feb 24, 2026",
+    duration: "1h 28m",
+    /** Zoom cloud recording playback URL (from Zoom → Recordings → Share). */
+    recordingUrl: "https://zoom.us/rec/play/EXAMPLE_RECORDING_ID",
+    /** Optional: if Zoom allows embed, use that URL here and we can show inline player. */
+    embedUrl: null as string | null,
+  },
+  // Add more past sessions as recordings become available
 ] as const;
 
 export const DASHBOARD_QUICK_LINKS = [
